@@ -1,0 +1,35 @@
+ {
+     /* Configure GPIO1 pins 22, 23 and 24 as outputs */
+     WRITE_REGISTER(0x101C0000,
+                    READ_REGISTER(0x101C0000) | 0x01C0);
+ 
+     while (1)
+     {
+         /* RED LED ON */
+         rgb_off();
+         RGB_R_ON();
+         delay_us(50);
+ 
+         /* GREEN LED ON */
+         rgb_off();
+         RGB_G_ON();
+         delay_us(50);
+ 
+         /* BLUE LED ON */
+         rgb_off();
+         RGB_B_ON();
+         delay_us(50);
+ 
+         /* MAGENTA LED ON (RED + BLUE) */
+         rgb_off();
+         RGB_G_ON();
+         RGB_B_ON();
+         delay_us(500);
+ 
+         /* ALL RGB LEDs OFF */
+         rgb_off();
+         delay_us(50);
+     }
+ 
+     return 0;
+ }
