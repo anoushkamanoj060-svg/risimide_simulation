@@ -1,0 +1,39 @@
+{
+    gpio_init();
+
+    /* Keep RGB in the same state as the original example */
+    G_OFF();
+    R_ON();
+
+    delay_us(500);
+
+    while (1)
+    {
+        /* Red */
+        ryg_all_off();
+        RYG_R_ON();
+        delay_us(500);
+
+        /* Yellow */
+        ryg_all_off();
+        RYG_Y_ON();
+        delay_us(500);
+
+        /* Green */
+        ryg_all_off();
+        RYG_G_ON();
+        delay_us(500);
+
+        /* All ON */
+        RYG_R_ON();
+        RYG_Y_ON();
+        RYG_G_ON();
+        delay_us(500);
+
+        /* All OFF */
+        ryg_all_off();
+        delay_us(500);
+    }
+
+    return 0;
+}
